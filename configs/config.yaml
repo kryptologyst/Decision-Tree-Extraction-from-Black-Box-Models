@@ -1,0 +1,98 @@
+# Default configuration for tree extraction experiments
+defaults:
+  - _self_
+  - override hydra/launcher: basic
+
+# Experiment configuration
+experiment:
+  name: "tree_extraction_experiment"
+  seed: 42
+  output_dir: "outputs"
+  
+# Data configuration
+data:
+  dataset: "iris"  # iris, wine, breast_cancer, synthetic
+  test_size: 0.2
+  random_state: 42
+  
+  # Synthetic data parameters (when dataset=synthetic)
+  synthetic:
+    n_samples: 1000
+    n_features: 10
+    n_classes: 2
+    noise: 0.1
+
+# Black-box model configuration
+black_box:
+  model_type: "random_forest"  # random_forest, gradient_boosting, neural_network
+  random_state: 42
+  
+  # Random Forest parameters
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 2
+    min_samples_leaf: 1
+    
+  # Gradient Boosting parameters
+  gradient_boosting:
+    n_estimators: 100
+    learning_rate: 0.1
+    max_depth: 6
+    
+  # Neural Network parameters
+  neural_network:
+    hidden_layer_sizes: [100, 50]
+    activation: "relu"
+    solver: "adam"
+    alpha: 0.001
+    max_iter: 1000
+
+# Tree extraction methods
+extraction_methods:
+  simple_tree:
+    enabled: true
+    tree_index: 0
+    
+  trepan:
+    enabled: true
+    max_depth: 5
+    min_samples_split: 2
+    min_samples_leaf: 1
+    n_synthetic_samples: 1000
+    
+  rulefit:
+    enabled: false  # Requires imodels package
+    max_rules: 100
+    
+  shap_tree:
+    enabled: false  # Requires SHAP package
+    max_depth: 5
+    min_samples_split: 2
+    min_samples_leaf: 1
+
+# Evaluation configuration
+evaluation:
+  stability:
+    enabled: true
+    n_seeds: 5
+    
+  complexity:
+    enabled: true
+    
+  visualization:
+    enabled: true
+    save_plots: true
+    plot_format: "png"  # png, pdf, svg
+    
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+# Output configuration
+output:
+  save_models: true
+  save_results: true
+  save_plots: true
+  create_report: true
